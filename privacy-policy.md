@@ -1,94 +1,48 @@
 ---
 layout: default
-title: Privacy Policy
+title: Website Privacy Policy
+description: How Robo Skyline handles information when you visit roboskyline.ca or contact us by email.
 permalink: /privacy-policy/
 ---
 
 <div class="page-content">
 <div class="container" markdown="1">
 
-# Privacy Policy
+# Website Privacy Policy
 
-<p class="subtitle">Last updated: February 27, 2026</p>
+<p class="subtitle">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
 
-## About Robo Skyline
+This policy covers your visits to **roboskyline.ca** and emails you send to Robo Skyline at the address listed on this site.
 
-This privacy policy describes the data practices of **Robo Skyline** ("the Organization," "we," "our," or "us"). It applies to all content published and services operated by the Organization.
+You can browse without an account. This website uses no cookies, analytics tools or advertising pixels. We don’t track you across websites. We don’t sell or rent your personal information.
 
-## Summary
+## When you visit the website
 
-- **No personal data collected** — The Organization does not intentionally collect, store, or process any personal data about its visitors or users.
-- **No tracking** — The Organization does not use cookies, analytics, tracking pixels, or social media plugins.
-- **No sharing or selling** — The Organization does not sell, rent, or share any personal data with third parties, as no such data is collected in the first place.
+We use **GitHub Pages** to host this website. [GitHub logs your IP address](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) to help keep the service secure.
 
-## Data the Organization Does Not Collect
+Your browser requests fonts from **Google Fonts** to display text on this site. Google receives your IP address and browser information with these requests. Depending on your browser settings, Google may also see that the request came from roboskyline.ca.
 
-When visitors access content published by the Organization (for example, by visiting a website operated by the Organization):
+## When you email us
 
-- **No personal data is collected by the Organization.**
-- The Organization does **not**:
-  - Create user accounts or profiles
-  - Collect names, email addresses, phone numbers, or postal addresses
-  - Track browsing behavior across sites
-  - Build marketing or advertising profiles
+We receive your email address, your name if provided, and any details or attachments you send. We use this information to respond to your inquiry and handle follow-up questions. We don’t use it for marketing.
 
-## Cookies and Tracking Technologies
+We use **Gmail** to receive, store and send email. We delete correspondence when we no longer need it to handle your inquiry and any follow-up, unless the law requires us to keep it longer.
 
-- The Organization does **not** set or use cookies.
-- The Organization does **not** use analytics tools (such as Google Analytics, Matomo, or similar services).
-- The Organization does **not** use advertising or marketing trackers.
+## Where information is processed
 
-If a visitor's browser displays cookies while accessing the Organization's content, such cookies are not created or controlled by the Organization and may instead be associated with the visitor's browser, device, or network configuration.
+GitHub and Google may process information outside Canada, including in the United States. Local laws may allow courts or government authorities in those countries to access it.
 
-## Third-Party Infrastructure
+For details about how these providers use and retain information, see the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and [Google Privacy Policy](https://policies.google.com/privacy).
 
-Although the Organization does not process visitor data, certain technical data may be processed by third parties that provide the infrastructure necessary to deliver the Organization's content, including but not limited to:
+## Privacy questions and requests
 
-- The visitor's **internet service provider (ISP)**
-- The Organization's **web hosting provider** or any content delivery network (CDN)
+Email [info.roboskyline@gmail.com](mailto:info.roboskyline@gmail.com) to reach the person responsible for privacy at Robo Skyline. You can ask a question, make a complaint, request a copy of your personal information, or ask us to correct or delete it.
 
-These third parties may temporarily log technical information such as:
+We may need to verify your identity before responding to a request. If we can’t fulfill it, we’ll explain why, unless the law prevents us from doing so.
 
-- IP address
-- Date and time of access
-- URL requested
-- Browser type and version
-- Operating system
+## Changes to this policy
 
-Such processing is conducted by those third parties for their own purposes (such as ensuring security, preventing abuse, and maintaining their services) and is outside the control of the Organization. Visitors are encouraged to consult the respective privacy policies of those third-party providers for further details.
-
-## Communications Initiated by Visitors
-
-If a visitor chooses to contact the Organization directly (for example, by sending an email or message):
-
-- The Organization will receive the information the visitor chooses to provide (such as name, email address, and the content of the message).
-- The Organization will use this information **solely to read, respond to, and manage the communication.**
-- The Organization does not add such information to any database, share it with third parties, or use it for marketing purposes.
-- The Organization will retain such communications only as long as reasonably necessary and will delete them thereafter.
-
-## Visitor Rights
-
-Because the Organization does not systematically collect or store personal data about visitors, in most cases there is no personal data available to access, correct, or delete.
-
-If a visitor believes the Organization holds personal data about them (for example, through prior email correspondence), the visitor may contact the Organization at **[info.roboskyline@gmail.com](mailto:info.roboskyline@gmail.com)** to request:
-
-- **Access** to any personal data the Organization may hold
-- **Correction** of any inaccurate personal data
-- **Deletion** of personal data (where applicable)
-
-The Organization will respond to such requests as promptly as reasonably possible.
-
-## Changes to This Policy
-
-If the Organization's data practices change in the future (for example, if the Organization begins using analytics or collecting information), this privacy policy will be updated prior to implementing any such changes.
-
-The most recent version of this policy is always available at **[{{ site.url }}{{ site.baseurl }}/privacy-policy/]({{ site.url }}{{ site.baseurl }}/privacy-policy/)**.
-
-## Legal Disclaimer
-
-This privacy policy is intended to be clear and transparent and to reflect the fact that the Organization does not process personal data, except minimally when a visitor initiates direct communication.
-
-This policy does not constitute legal advice. Privacy and data protection laws vary by jurisdiction and circumstance. Entities with more complex data processing activities should seek guidance from a qualified legal professional.
+We’ll update this page and the date above when our practices change. Before making significant changes, we’ll notify you and obtain your consent where required.
 
 </div>
 </div>
