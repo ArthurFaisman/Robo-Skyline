@@ -7,7 +7,7 @@ globs:
   - assets/**
   - index.html
   - .github/workflows/**
-  - CNAME
+  - wrangler.jsonc
   - Gemfile
 ---
 
@@ -20,7 +20,7 @@ After making structural changes to this repository, update `.cursor/rules/system
 - Adding or modifying layouts, includes, or content pages
 - Changing CSS custom properties (design tokens) in `assets/css/style.css`
 - Modifying the GitHub Actions deployment workflow
-- Changing the custom domain (CNAME)
+- Changing the Cloudflare Worker configuration, custom domain or deployment settings
 - Adding JavaScript, SCSS, data files, collections, or blog posts (these currently don't exist and their addition would require updating the "Key constraints" and "File Map" sections)
 
 Sections most likely to need updates:

@@ -10,7 +10,6 @@ plugins:
   - jekyll-seo-tag
 
 exclude:
-  - CNAME
   - README.md
   - wrangler.jsonc
   - Gemfile

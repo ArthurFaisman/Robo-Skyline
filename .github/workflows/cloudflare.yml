@@ -1,0 +1,46 @@
+name: Deploy Robo Skyline to Cloudflare
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robo-skyline-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - name: Build and verify the website
+        env:
+          JEKYLL_ENV: production
+        run: |
+          bundle exec jekyll build --strict_front_matter
+          test -s _site/index.html
+          test -s _site/privacy-policy/index.html
+          test -s _site/assets/css/style.css
+          test -s _site/assets/images/logo.png
+          test ! -e _site/wrangler.jsonc
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Install Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/cf-tools" --no-audit --no-fund wrangler@4.176.2
+      - name: Deploy static assets to robo-skyline
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: '"$RUNNER_TEMP/cf-tools/node_modules/.bin/wrangler" deploy'

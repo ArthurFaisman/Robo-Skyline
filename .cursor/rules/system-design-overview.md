@@ -2,7 +2,7 @@
 
 ## Project Summary
 
-Robo Skyline is a static **Jekyll 4.x** brochure website for a software solutions company. It is deployed to **GitHub Pages** via a custom GitHub Actions workflow and served at the custom domain **roboskyline.ca**.
+Robo Skyline is a static **Jekyll 4.x** brochure website for a software solutions company. GitHub Actions deploys it to the **robo-skyline** Cloudflare Worker at **roboskyline.ca**.
 
 Key constraints:
 - No JavaScript anywhere in the site.
@@ -15,13 +15,14 @@ Key constraints:
 
 ```mermaid
 flowchart TD
-    Push["git push to main"] --> GHA[".github/workflows/pages.yml"]
+    Push["git push to main"] --> GHA[".github/workflows/cloudflare.yml"]
     GHA --> Checkout["Checkout repo"]
-    Checkout --> Ruby["Setup Ruby 3.3"]
+    Checkout --> Ruby["Setup Ruby 3.4"]
     Ruby --> Build["bundle exec jekyll build"]
-    Build --> Upload["Upload _site/ artifact"]
-    Upload --> Deploy["Deploy to GitHub Pages"]
-    Deploy --> Domain["roboskyline.ca via CNAME"]
+    Build --> Check["Verify public files"]
+    Check --> Deploy["Wrangler deploys _site to robo-skyline"]
+    Deploy --> Domain["roboskyline.ca"]
+    WWW["www.roboskyline.ca"] -->|301| Domain
 
     subgraph jekyllBuild ["Jekyll Build Process"]
         ConfigYml["_config.yml"] --> JekyllEngine["Jekyll Engine"]
@@ -42,7 +43,7 @@ flowchart TD
 Robo-Skyline/
 ├── .github/
 │   └── workflows/
-│       └── pages.yml              # GitHub Actions: build + deploy to Pages
+│       └── cloudflare.yml         # GitHub Actions build and Worker deployment
 ├── _includes/
 │   ├── header.html                # Sticky nav bar with text wordmark, CSS-only mobile hamburger
 │   └── footer.html                # Contact email, copyright, privacy link
@@ -57,7 +58,6 @@ Robo-Skyline/
 ├── Gemfile                        # Jekyll ~> 4.3, jekyll-seo-tag
 ├── Gemfile.lock                   # Locked dependency versions
 ├── wrangler.jsonc                 # Cloudflare Worker configuration for ./_site
-├── CNAME                          # Custom domain: roboskyline.ca
 ├── index.html                     # Homepage (hero with logo, services cards, contact CTA)
 ├── privacy-policy.md              # Privacy policy content page
 ├── .gitignore                     # Ignores _site/, .jekyll-cache, vendor/, etc.
@@ -85,11 +85,10 @@ All styling lives in `assets/css/style.css`. There is no `theme:` key in `_confi
 ### CSS-only mobile navigation
 The hamburger menu uses a hidden `<input type="checkbox">` with CSS sibling selectors (`.nav-toggle:checked ~ .site-nav`). The breakpoint is `max-width: 640px`. There is no JavaScript toggle logic.
 
-### Jekyll 4.x with custom GitHub Actions (not the github-pages gem)
-The `Gemfile` pins `jekyll ~> 4.3` directly rather than using the `github-pages` gem. Deployment is handled by `.github/workflows/pages.yml`, not the legacy GitHub Pages Jekyll integration. This gives access to Jekyll 4.x features and newer plugin versions.
-
-### Custom domain and CNAME
-The `CNAME` file contains `roboskyline.ca`. The `url` field in `_config.yml` must stay in sync with this value (`https://roboskyline.ca`). If the domain changes, update both files.
+### Cloudflare hosting
+The Jekyll production build uses the gems in `Gemfile.lock`. Wrangler serves
+`_site/` as static assets. Manage the production domain, certificate settings and
+redirects in Cloudflare. Keep `url` in `_config.yml` set to `https://roboskyline.ca`.
 
 ### SEO via jekyll-seo-tag
 The `jekyll-seo-tag` plugin auto-generates meta tags from `_config.yml` fields (`title`, `description`, `url`) and per-page front matter (`title`). Every content page should include a `title` in its front matter.
@@ -102,19 +101,11 @@ The `jekyll-seo-tag` plugin auto-generates meta tags from `_config.yml` fields (
 
 ## Deployment Flow
 
-The staged Cloudflare Worker is named `robo-skyline`. Wrangler uploads only
-`_site/` after the production Jekyll build. Jekyll excludes deployment files,
-the README and dependency files from the public assets. The existing Pages
-deployment remains available during DNS migration.
-
-1. Push (or merge) to `main` triggers `.github/workflows/pages.yml`.
-2. The workflow checks out the repo, sets up Ruby 3.3 with bundler cache.
-3. `bundle exec jekyll build` runs with `JEKYLL_ENV: production`.
-4. The `_site/` directory is uploaded as a Pages artifact.
-5. A second job deploys the artifact to GitHub Pages.
-6. The `CNAME` file tells GitHub Pages to serve from `roboskyline.ca`.
-
-No manual CI/CD setup is needed beyond the workflow file already in the repo.
+1. A push to `main` starts `.github/workflows/cloudflare.yml`.
+2. Ruby 3.4 and Bundler build Jekyll with `JEKYLL_ENV=production`.
+3. GitHub Actions checks the HTML pages, stylesheet and logo before deployment.
+4. Node.js 24 runs Wrangler with the repository's account ID and a deployment token scoped to the single Worker. Only the deploy step receives the token.
+5. Cloudflare serves the static site over HTTPS. The www redirect preserves the path and query string.
 
 ## Design Tokens (CSS Custom Properties)
 

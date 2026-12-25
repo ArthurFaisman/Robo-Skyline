@@ -1,6 +1,6 @@
 # Robo Skyline Website
 
-A minimalist corporate website built with Jekyll and deployed via GitHub Pages.
+A static Jekyll website served by Cloudflare Workers Static Assets.
 
 ## Project Structure
 
@@ -22,17 +22,17 @@ index.html               Homepage — hero, services, contact CTA
 privacy-policy.md        Privacy policy page
 .github/
   workflows/
-    pages.yml            GitHub Actions workflow for building and deploying
+    cloudflare.yml       GitHub Actions workflow for building and deploying
 ```
 
 ## Dependencies
 
-- **Ruby** >= 3.2 (CI uses 3.3; locally any 3.2+ works)
-- **Bundler** (ships with Ruby)
+- **Ruby** 3.4 in CI
+- **Bundler** as specified in `Gemfile.lock`
 - **Jekyll** ~> 4.3 (installed via Bundler)
 - **jekyll-seo-tag** — generates `<meta>` and Open Graph tags automatically
 
-No JavaScript frameworks, build tools, or external CSS libraries are used.
+Node.js 24 runs Wrangler during deployment. The site has no client-side JavaScript.
 
 ## Local Development
 
@@ -51,21 +51,20 @@ Run these commands from the repository root to validate a release locally.
 ```bash
 bundle install
 JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
-npx wrangler deploy --dry-run
+npx wrangler@4.176.2 deploy --dry-run
 ```
 
 The output should contain only the home page, privacy policy, logo and stylesheet.
 The canonical URL stays at `https://roboskyline.ca` on all builds.
 
-## GitHub Pages during migration
+Each push to `main` triggers [the deployment workflow](.github/workflows/cloudflare.yml).
+Set the GitHub Actions variable `CLOUDFLARE_ACCOUNT_ID` and repository secret
+`CLOUDFLARE_API_TOKEN`. Use an Individual Workers Editor token for
+`robo-skyline` only. Only the deploy step receives this secret.
 
-The site deploys automatically via the GitHub Actions workflow at `.github/workflows/pages.yml` on every push to `main`.
-
-**First-time setup:** In the GitHub repository, go to **Settings > Pages** and set the source to **GitHub Actions**.
-
-Once deployed, the site is available at:
-
-```
-https://roboskyline.ca/
-```
+Manage the custom domain, HTTPS and the `www` redirect in Cloudflare. The
+deployment workflow has no DNS or registrar permissions. Verify both
+[the homepage](https://roboskyline.ca/) and [the policy](https://roboskyline.ca/privacy-policy/)
+after changes. To undo a site release, roll back the Worker in Cloudflare and
+revert the corresponding change on `main` before the next deployment.
 
