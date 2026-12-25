@@ -1,42 +1,23 @@
 ---
 layout: default
-title: Home
+title: Independent Canadian software studio
+image: /assets/images/skyline.webp
 ---
 
-<section class="hero">
-  <div class="container">
-    <div class="hero-logo-wrap">
-      <img src="{{ '/assets/images/logo.png' | relative_url }}" alt="Robo Skyline" class="hero-logo">
-    </div>
-    <h1>Software solutions engineered for impact</h1>
-    <p>We design, build, and ship software that solves real problems — cleanly and reliably.</p>
+<section class="hero" aria-labelledby="headline">
+  <img class="skyline" src="{{ '/assets/images/skyline.webp' | relative_url }}"
+       alt="" width="1942" height="809" fetchpriority="high">
+  <div class="wrap hero-copy">
+    <h1 id="headline">Software for<br>everyday life<span>.</span></h1>
+    <p>We’re a small Canadian software studio building tools to take the repetition out of daily routines.</p>
+    <a class="button" href="mailto:{{ site.email }}">Get in touch {% include arrow.html %}</a>
   </div>
 </section>
 
-<section class="services">
-  <div class="container">
-    <h2>What We Do</h2>
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>Custom Software Development</h3>
-        <p>End-to-end development of applications tailored to your business requirements, from concept through deployment.</p>
-      </div>
-      <div class="service-card">
-        <h3>Technical Consulting</h3>
-        <p>Strategic guidance on architecture, technology selection, and engineering best practices to set your projects up for success.</p>
-      </div>
-      <div class="service-card">
-        <h3>Systems Integration</h3>
-        <p>Connecting platforms, APIs, and data pipelines so your tools work together seamlessly.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact">
-  <div class="container">
-    <h2>Get in Touch</h2>
-    <p>Have a project in mind? We'd love to hear from you.</p>
-    <a href="mailto:info.roboskyline@gmail.com" class="btn">Contact Us</a>
+<section class="wrap studio" id="studio" aria-labelledby="about">
+  <h2 class="label" id="about">The studio</h2>
+  <div>
+    <p class="lead">Good automation leaves you in control.</p>
+    <p>At Robo Skyline, we start with a familiar routine and ask which steps software can handle and which decisions should stay with you. Our first projects are in development.</p>
   </div>
 </section>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
+  <title id="title">Highrise — Robo Skyline</title>
+  <path d="M4 84V48h10V30h14v18h6V19h28v29h6V36h14v12h10v36H65v-8H31v8Z" fill="#112639"/>
+  <path d="M34 13V5h28v8Z" fill="#df3923"/>
+  <path d="M23 54h11v13H23zm39 0h11v13H62z" fill="#fff3dc"/>
+</svg>

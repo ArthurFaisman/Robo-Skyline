@@ -1,150 +1,73 @@
-# Robo Skyline -- System Design Overview
+# Robo Skyline system design
 
-## Project Summary
-
-Robo Skyline is a static **Jekyll 4.x** brochure website for a software solutions company. GitHub Actions deploys it to the **robo-skyline** Cloudflare Worker at **roboskyline.ca**.
-
-Key constraints:
-- No JavaScript anywhere in the site.
-- No pre-built Jekyll theme gem -- all layouts and styling are custom.
-- No SCSS -- plain CSS only, using CSS custom properties for theming.
-- Only two content pages: homepage and privacy policy.
-- No `_data/`, collections, or blog posts.
+Robo Skyline is a two-page Jekyll 4.x site for a small software studio. All
+templates and CSS are local. The public pages have no client-side JavaScript,
+form backend, analytics integration, theme gem, Sass, collections or blog.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    Push["git push to main"] --> GHA[".github/workflows/cloudflare.yml"]
-    GHA --> Checkout["Checkout repo"]
-    Checkout --> Ruby["Setup Ruby 3.4"]
-    Ruby --> Build["bundle exec jekyll build"]
-    Build --> Check["Verify public files"]
-    Check --> Deploy["Wrangler deploys _site to robo-skyline"]
-    Deploy --> Domain["roboskyline.ca"]
+    Homepage["index.html"] --> Layout["Default layout"]
+    Policy["privacy-policy.md"] --> Kramdown --> Article["Policy layout"]
+    Article --> Layout
+    Includes["Header, footer and arrow"] --> Layout
+    Config["_config.yml and jekyll-seo-tag"] --> Layout
+    Layout --> Site["_site/"]
+    Assets["CSS, images, fonts and licenses"] --> Site
+    Site --> Check["GitHub Actions verifies output"]
+    Check --> Worker["Wrangler deploys to robo-skyline"]
+    Worker --> Domain["https://roboskyline.ca"]
     WWW["www.roboskyline.ca"] -->|301| Domain
-
-    subgraph jekyllBuild ["Jekyll Build Process"]
-        ConfigYml["_config.yml"] --> JekyllEngine["Jekyll Engine"]
-        ContentPages["index.html, privacy-policy.md"] --> JekyllEngine
-        JekyllEngine --> DefaultLayout["_layouts/default.html"]
-        DefaultLayout --> HeaderInclude["_includes/header.html"]
-        DefaultLayout --> FooterInclude["_includes/footer.html"]
-        DefaultLayout --> SeoTag["jekyll-seo-tag plugin"]
-        StyleCSS["assets/css/style.css"] --> CopiedToSite["Copied to _site/"]
-    end
-
-    Build --> jekyllBuild
 ```
 
-## File Map
+## File map
 
-```
-Robo-Skyline/
-├── .github/
-│   └── workflows/
-│       └── cloudflare.yml         # GitHub Actions build and Worker deployment
-├── _includes/
-│   ├── header.html                # Sticky nav bar with text wordmark, CSS-only mobile hamburger
-│   └── footer.html                # Contact email, copyright, privacy link
-├── _layouts/
-│   └── default.html               # Single HTML5 layout shell (head, seo, fonts, favicon, header, main, footer)
-├── assets/
-│   ├── css/
-│   │   └── style.css              # All styling (~500 lines, CSS custom properties, responsive)
-│   └── images/
-│       └── logo.png               # Robo Skyline logo (used in hero and favicon)
-├── _config.yml                    # Jekyll config (url, baseurl, plugins)
-├── Gemfile                        # Jekyll ~> 4.3, jekyll-seo-tag
-├── Gemfile.lock                   # Locked dependency versions
-├── wrangler.jsonc                 # Cloudflare Worker configuration for ./_site
-├── index.html                     # Homepage (hero with logo, services cards, contact CTA)
-├── privacy-policy.md              # Privacy policy content page
-├── .gitignore                     # Ignores _site/, .jekyll-cache, vendor/, etc.
-└── README.md
-```
+| Path | Responsibility |
+| --- | --- |
+| `_config.yml` | Title, description, canonical URL, contact address, plugins, build exclusions and pretty URLs. |
+| `index.html` | Introductory copy, art, email link and studio section. |
+| `privacy-policy.md` | Policy summary, update date, section names and Markdown body. |
+| `_layouts/policy.html` | Renders the date, title, summary, table of contents and article. |
+| `_layouts/default.html` | Shared document shell, SEO metadata, local font preload, favicon, skip link and main content. |
+| `_includes/` | Shared header, footer and decorative arrow for email links. |
+| `assets/css/style.css` | Typography, colours, focus and motion preferences, page layouts and responsive rules. |
+| `assets/fonts/` | DM Sans and Space Grotesk variable WOFF2 files and SIL licenses. |
+| `assets/images/` | Beacon SVG and skyline WebP. The original logo.png is excluded from the build. |
+| `_brand/` | Alternative Highrise and Orbit marks, excluded by Jekyll. |
+| `Gemfile`, `Gemfile.lock` | Jekyll and SEO plugin dependencies. |
+| `.github/workflows/cloudflare.yml`, `wrangler.jsonc` | Production build checks and deployment of static assets. |
 
-## Rendering Chain
+## Rendering and maintenance
 
-Each page follows this rendering path:
+- Use `relative_url` for site links. The site lives at the domain root with an
+  empty `baseurl`. Keep `url` set to `https://roboskyline.ca` for canonical links.
+- Keep a title in each page's front matter. The SEO plugin emits metadata
+  and JSON-LD. The homepage also sets its social image.
+- The policy layout turns `page.sections` into links with Liquid's `slugify`.
+  Match these names to the level-two Markdown headings and test the generated
+  Kramdown IDs, especially when changing punctuation.
+- The shared contact address comes from `site.email`. Review the privacy text
+  before adding any third-party resources, data collection or contact forms.
+- Pushes to `main` build with Ruby 3.4, verify the public files and publish
+  with Node.js 24 and Wrangler. See the [README](../../README.md) for domain
+  settings, deployment credentials, local checks and rollback.
 
-1. Jekyll reads the page's front matter (`layout: default`, `title`, `permalink`).
-2. The page content is rendered (Markdown via kramdown, or raw HTML).
-3. Content is injected into `_layouts/default.html` at `{{ content }}`.
-4. The layout includes `_includes/header.html` and `_includes/footer.html`.
-5. `jekyll-seo-tag` generates `<meta>`, Open Graph, and JSON-LD tags in `<head>`.
-6. `assets/css/style.css` is linked in the `<head>` and copied as-is to `_site/`.
-7. Google Fonts (Rajdhani, Inter) are loaded via `<link>` tags in `<head>`.
-8. A favicon (`assets/images/logo.png`) is referenced in `<head>`.
+## Design tokens and layout
 
-## Key Implementation Caveats
+| CSS property | Value or role |
+| --- | --- |
+| `--ink`, `--text` | Navy headings and secondary copy, #112639 and #364959 |
+| `--paper`, `--sky` | Warm paper and sky, #faf8f1 and #bbdbeb |
+| `--signal`, `--rule` | Red accents and translucent navy dividers |
+| `--display` | Space Grotesk for the wordmark and labels. DM Sans is the body and headline face. |
+| `--header`, `--gutter` | Header height and responsive horizontal margins |
 
-### No theme gem
-All styling lives in `assets/css/style.css`. There is no `theme:` key in `_config.yml`. Do not add one or attempt to install a theme gem.
-
-### CSS-only mobile navigation
-The hamburger menu uses a hidden `<input type="checkbox">` with CSS sibling selectors (`.nav-toggle:checked ~ .site-nav`). The breakpoint is `max-width: 640px`. There is no JavaScript toggle logic.
-
-### Cloudflare hosting
-The Jekyll production build uses the gems in `Gemfile.lock`. Wrangler serves
-`_site/` as static assets. Manage the production domain, certificate settings and
-redirects in Cloudflare. Keep `url` in `_config.yml` set to `https://roboskyline.ca`.
-
-### SEO via jekyll-seo-tag
-The `jekyll-seo-tag` plugin auto-generates meta tags from `_config.yml` fields (`title`, `description`, `url`) and per-page front matter (`title`). Every content page should include a `title` in its front matter.
-
-### Permalink style
-`_config.yml` sets `permalink: pretty`, which produces clean URLs (e.g., `/privacy-policy/` instead of `/privacy-policy.html`).
-
-### Baseurl is empty
-`baseurl: ""` in `_config.yml` because the site is served at the domain root, not a subdirectory. All `relative_url` filter outputs resolve from `/`.
-
-## Deployment Flow
-
-1. A push to `main` starts `.github/workflows/cloudflare.yml`.
-2. Ruby 3.4 and Bundler build Jekyll with `JEKYLL_ENV=production`.
-3. GitHub Actions checks the HTML pages, stylesheet and logo before deployment.
-4. Node.js 24 runs Wrangler with the repository's account ID and a deployment token scoped to the single Worker. Only the deploy step receives the token.
-5. Cloudflare serves the static site over HTTPS. The www redirect preserves the path and query string.
-
-## Design Tokens (CSS Custom Properties)
-
-All themeable values are defined as CSS custom properties on `:root` in `assets/css/style.css`. The palette is derived from the Robo Skyline logo (retro-futuristic, mid-century industrial aesthetic with red accents, light blue backgrounds, and warm cream tones).
-
-| Token | Value | Purpose |
-|---|---|---|
-| `--color-bg` | `#f0f4f8` | Page background (soft light blue, matching logo background) |
-| `--color-bg-alt` | `#e8ddd0` | Alternate section background (warm cream, from logo tones) |
-| `--color-text` | `#1a1a2e` | Primary text color (dark navy) |
-| `--color-text-muted` | `#4a4a5a` | Secondary/body text |
-| `--color-primary` | `#c0392b` | Accent color -- red (links, buttons, card borders, dividers) |
-| `--color-primary-hover` | `#a93226` | Accent hover state (darker red) |
-| `--color-dark` | `#0d0d12` | Header and footer background (near-black) |
-| `--color-dark-text` | `#e2e0dc` | Text on dark backgrounds (warm off-white) |
-| `--color-border` | `#d0c8be` | Border/divider color (warm tone) |
-| `--color-accent-light` | `#b8cfe0` | Soft blue highlight color |
-| `--font-heading` | `"Rajdhani", ...` | Heading font (geometric/industrial, loaded via Google Fonts) |
-| `--font-body` | `"Inter", ...` | Body font (clean sans-serif, loaded via Google Fonts, with system fallbacks) |
-| `--max-width` | `960px` | Content container max width |
-| `--space-xs` | `0.5rem` | Extra-small spacing |
-| `--space-sm` | `1rem` | Small spacing |
-| `--space-md` | `2rem` | Medium spacing |
-| `--space-lg` | `4rem` | Large spacing |
-| `--space-xl` | `6rem` | Extra-large spacing |
-
-## CSS Class Reference
-
-Key classes used across pages (defined in `assets/css/style.css`):
-
-- `.container` -- max-width wrapper with horizontal padding
-- `.site-header` / `.header-inner` -- sticky top navigation bar with red bottom border
-- `.wordmark` -- text-only company name link in the header
-- `.site-nav` -- horizontal nav link list with red underline hover effect (collapses on mobile)
-- `.nav-toggle` / `.nav-toggle-label` -- CSS-only hamburger menu
-- `.hero` -- full-width hero section with centered logo and text, red accent bar via `::after`
-- `.hero-logo-wrap` -- framed logo container for cleaner hero presentation
-- `.hero-logo` -- centered logo inside the hero frame
-- `.services` / `.services-grid` / `.service-card` -- services section with CSS Grid cards; cards have 4px red left border and hover lift effect
-- `.contact` / `.btn` -- contact CTA section with red styled button (uppercase, Rajdhani font)
-- `.site-footer` / `.footer-inner` -- dark footer with red top border and flex layout
-- `.page-content` -- wrapper for non-homepage content (privacy policy); h2 elements use red bottom border
+- `.wrap` centres content. On the homepage, `.site-header` overlays the sky.
+  The two links beside `.wordmark` stay visible across breakpoints.
+- `.hero` positions `.skyline` behind the copy. At 850px and below the
+  illustration moves under the copy and the top edge fades into the sky.
+- `.studio` and `.policy-grid` use two columns above 850px. The policy's
+  `.contents` navigation is sticky on wide screens and inline on phones.
+- At 540px and below, the footer and contents list stack vertically. Smooth
+  scrolling and button motion respect the visitor's reduced-motion setting.

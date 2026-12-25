@@ -46,19 +46,22 @@ domain and preserves the path and query string. For example,
 
 | Source | Purpose |
 | --- | --- |
-| [index.html](index.html) | Homepage with the logo, service cards and contact link. |
-| [privacy-policy.md](privacy-policy.md) | Markdown content for `/privacy-policy/`, rendered with Kramdown. |
-| [Default layout](_layouts/default.html) | Shared HTML, SEO tags from `jekyll-seo-tag`, font links, favicon and page content. |
-| [Header](_includes/header.html) and [footer](_includes/footer.html) | Sticky navigation, mobile menu, contact address and privacy link. |
-| [Stylesheet](assets/css/style.css) and [logo](assets/images/logo.png) | CSS custom properties, responsive layouts and the image used in the hero and favicon. |
+| [index.html](index.html) | Studio introduction, illustrated skyline, email link and `#studio` section. |
+| [privacy-policy.md](privacy-policy.md) | Summary, revision date, section list and Markdown for `/privacy-policy/`. Keep the list in sync with the headings. |
+| [Policy layout](_layouts/policy.html) | Renders the summary, linked contents and policy inside the default layout. |
+| [Default layout](_layouts/default.html) | Shared page structure, SEO tags, font preload, favicon and skip link. |
+| [Header](_includes/header.html) and [footer](_includes/footer.html) | Wordmark, studio and privacy links, copyright and contact email. |
+| [Stylesheet](assets/css/style.css) and [fonts](assets/fonts/) | Responsive layouts and self-hosted DM Sans and Space Grotesk with their licenses. |
+| [Beacon](assets/images/beacon.svg) and [skyline](assets/images/skyline.webp) | SVG header mark and favicon, plus the homepage illustration and social preview image. |
 
-The layout uses a 960px maximum content width, a dark header and footer, light
-blue and cream backgrounds, and red accents. The service cards use CSS Grid.
-At 640px and below, a checkbox and CSS selectors toggle the navigation menu.
-Browsers fetch Rajdhani for headings and Inter for body text from Google Fonts.
+The homepage places the introduction beside the robot tower on wide screens.
+At 850px and below the illustration sits below the text and the privacy
+contents move above the article. Both navigation links stay visible on phones.
+The [original artwork](assets/images/logo.png) and [alternate marks](_brand/)
+stay in the repository and are excluded from the public build.
 
-The `mailto:` links open the visitor's email client with the site's Gmail
-address as the recipient. They work independently of the legacy WHC mail
+The `mailto:` links open the visitor's email client with the address from
+`email` in `_config.yml`. They work independently of the legacy WHC mail
 forwarding records retained in DNS. The site has no contact form or analytics
 integration. Review the privacy policy before adding data collection or
 changing providers.
@@ -87,9 +90,9 @@ find _site -type f | sort
 npx wrangler@4.176.2 deploy --dry-run
 ```
 
-The current build produces two HTML files, one stylesheet and the logo.
-CI checks that all four files are nonempty and that `wrangler.jsonc` is absent
-from the output. If you add a public page or asset, update the checks as needed.
+The build produces two HTML files, one stylesheet, two images, two fonts
+and their two license files. CI checks these files and verifies that the
+source-only artwork, README and Wrangler configuration stay out of the build.
 
 GitHub Actions uses the repository variable `CLOUDFLARE_ACCOUNT_ID` and the
 encrypted repository secret `CLOUDFLARE_API_TOKEN`. Only the deployment step

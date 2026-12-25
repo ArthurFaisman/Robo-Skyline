@@ -1,7 +1,8 @@
 title: Robo Skyline
-description: Software solutions engineered for impact.
+description: Robo Skyline is an independent Canadian software studio working on practical ways to automate everyday tasks.
 url: "https://roboskyline.ca"
 baseurl: ""
+email: info.roboskyline@gmail.com
 
 markdown: kramdown
 permalink: pretty
@@ -10,6 +11,7 @@ plugins:
   - jekyll-seo-tag
 
 exclude:
+  - assets/images/logo.png
   - README.md
   - wrangler.jsonc
   - Gemfile

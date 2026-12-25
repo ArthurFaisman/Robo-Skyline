@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="wrap policy">
+  <header class="policy-intro">
+    <p class="label">Updated <time datetime="{{ page.updated }}">{{ page.updated | date: "%B %-d, %Y" }}</time></p>
+    <h1>{{ page.title }}<span>.</span></h1>
+    <p>{{ page.summary }}</p>
+  </header>
+  <div class="policy-grid">
+    <nav class="contents" aria-label="On this page">
+      <h2>On this page</h2>
+      <ol>
+        {% for section in page.sections %}
+        <li><a href="#{{ section | slugify }}">{{ section }}</a></li>
+        {% endfor %}
+      </ol>
+    </nav>
+    <div class="policy-copy">
+      {{ content }}
+    </div>
+  </div>
+</article>

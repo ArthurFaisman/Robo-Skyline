@@ -1,13 +1,12 @@
 <header class="site-header">
-  <div class="container header-inner">
-    <a href="{{ '/' | relative_url }}" class="wordmark">Robo Skyline</a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
-    <label for="nav-toggle" class="nav-toggle-label">
-      <span></span>
-    </label>
-    <nav class="site-nav">
-      <a href="{{ '/' | relative_url }}">Home</a>
-      <a href="{{ '/privacy-policy/' | relative_url }}">Privacy Policy</a>
+  <div class="wrap header-inner">
+    <a href="{{ '/' | relative_url }}" class="wordmark" aria-label="Robo Skyline home">
+      <img src="{{ '/assets/images/beacon.svg' | relative_url }}" width="44" height="44" alt="">
+      {{ site.title }}
+    </a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#studio">Studio</a>
+      <a href="{{ '/privacy-policy/' | relative_url }}"{% if page.url == '/privacy-policy/' %} aria-current="page"{% endif %}>Privacy</a>
     </nav>
   </div>
 </header>

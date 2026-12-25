@@ -31,7 +31,15 @@ jobs:
           test -s _site/index.html
           test -s _site/privacy-policy/index.html
           test -s _site/assets/css/style.css
-          test -s _site/assets/images/logo.png
+          test -s _site/assets/images/beacon.svg
+          test -s _site/assets/images/skyline.webp
+          test -s _site/assets/fonts/dm-sans.woff2
+          test -s _site/assets/fonts/space-grotesk.woff2
+          test -s _site/assets/fonts/dm-sans-LICENSE.txt
+          test -s _site/assets/fonts/space-grotesk-LICENSE.txt
+          test ! -e _site/assets/images/logo.png
+          test ! -e _site/_brand
+          test ! -e _site/README.md
           test ! -e _site/wrangler.jsonc
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:

@@ -1,11 +1,7 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-copy">&copy; {{ 'now' | date: "%Y" }} Robo Skyline. All rights reserved.</div>
-    <div class="footer-contact">
-      <a href="mailto:info.roboskyline@gmail.com">info.roboskyline@gmail.com</a>
-    </div>
-    <div class="footer-links">
-      <a href="{{ '/privacy-policy/' | relative_url }}">Privacy Policy</a>
-    </div>
+  <div class="wrap footer-inner">
+    <span>&copy; {{ 'now' | date: "%Y" }} {{ site.title }}</span>
+    <a href="mailto:{{ site.email }}">{{ site.email }} {% include arrow.html %}</a>
+    <a href="{{ '/privacy-policy/' | relative_url }}">Privacy policy</a>
   </div>
 </footer>
