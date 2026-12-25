@@ -56,6 +56,7 @@ Robo-Skyline/
 ├── _config.yml                    # Jekyll config (url, baseurl, plugins)
 ├── Gemfile                        # Jekyll ~> 4.3, jekyll-seo-tag
 ├── Gemfile.lock                   # Locked dependency versions
+├── wrangler.jsonc                 # Cloudflare Worker configuration for ./_site
 ├── CNAME                          # Custom domain: roboskyline.ca
 ├── index.html                     # Homepage (hero with logo, services cards, contact CTA)
 ├── privacy-policy.md              # Privacy policy content page
@@ -100,6 +101,11 @@ The `jekyll-seo-tag` plugin auto-generates meta tags from `_config.yml` fields (
 `baseurl: ""` in `_config.yml` because the site is served at the domain root, not a subdirectory. All `relative_url` filter outputs resolve from `/`.
 
 ## Deployment Flow
+
+The staged Cloudflare Worker is named `robo-skyline`. Wrangler uploads only
+`_site/` after the production Jekyll build. Jekyll excludes deployment files,
+the README and dependency files from the public assets. The existing Pages
+deployment remains available during DNS migration.
 
 1. Push (or merge) to `main` triggers `.github/workflows/pages.yml`.
 2. The workflow checks out the repo, sets up Ruby 3.3 with bundler cache.

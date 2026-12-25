@@ -7,7 +7,9 @@ A minimalist corporate website built with Jekyll and deployed via GitHub Pages.
 ```
 _config.yml              Jekyll configuration (title, URL, plugins)
 Gemfile                  Ruby dependencies
-.gitignore               Excludes _site/, .jekyll-cache/, vendor/, Gemfile.lock
+.gitignore               Excludes generated files, local state and credentials
+Gemfile.lock             Locked dependencies for macOS and Linux
+wrangler.jsonc           Cloudflare Worker and static assets directory
 _layouts/
   default.html           Base HTML5 layout (head, header, content, footer)
 _includes/
@@ -41,7 +43,21 @@ bundle exec jekyll serve
 
 The site will be available at `http://127.0.0.1:4000/`.
 
-## Deployment
+## Cloudflare deployment
+
+The `robo-skyline` Worker serves the static files Jekyll generates in `_site/`.
+Run these commands from the repository root to validate a release locally.
+
+```bash
+bundle install
+JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
+npx wrangler deploy --dry-run
+```
+
+The output should contain only the home page, privacy policy, logo and stylesheet.
+The canonical URL stays at `https://roboskyline.ca` on all builds.
+
+## GitHub Pages during migration
 
 The site deploys automatically via the GitHub Actions workflow at `.github/workflows/pages.yml` on every push to `main`.
 

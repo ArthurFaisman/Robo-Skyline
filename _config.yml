@@ -8,3 +8,12 @@ permalink: pretty
 
 plugins:
   - jekyll-seo-tag
+
+exclude:
+  - CNAME
+  - README.md
+  - wrangler.jsonc
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

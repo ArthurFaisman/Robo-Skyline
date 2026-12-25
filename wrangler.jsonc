@@ -1,0 +1,8 @@
+{
+  "name": "robo-skyline",
+  "compatibility_date": "2026-12-25",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./_site"
+  }
+}
