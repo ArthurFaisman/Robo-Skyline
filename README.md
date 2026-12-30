@@ -60,11 +60,20 @@ contents move above the article. Both navigation links stay visible on phones.
 The [original artwork](assets/images/logo.png) and [alternate marks](_brand/)
 stay in the repository and are excluded from the public build.
 
-The `mailto:` links open the visitor's email client with the address from
-`email` in `_config.yml`. They work independently of the legacy WHC mail
-forwarding records retained in DNS. The site has no contact form or analytics
-integration. Review the privacy policy before adding data collection or
-changing providers.
+The homepage button, privacy contact and both footers use the single
+`email` setting in `_config.yml`. Each link opens a draft addressed to
+`support@roboskyline.ca`. The visitor sends it from their email app.
+The site has no form backend or analytics integration.
+
+The studio reads and replies in [RoboSkyline Support](https://resend.com/inboxes/support@roboskyline.ca).
+Resend receives mail for `roboskyline.ca` using the domain's MX record
+in Cloudflare DNS. Changing a website link does not change mail delivery.
+Test delivery and a reply before publishing a new address. Review the
+privacy policy when changing providers.
+
+The production site and its workers.dev address serve the current build.
+Public version URLs are disabled so older releases cannot keep publishing
+retired contact details. Check the contact links before rolling back.
 
 ## Local development
 

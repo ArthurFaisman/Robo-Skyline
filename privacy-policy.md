@@ -3,7 +3,7 @@ layout: policy
 title: Privacy policy
 description: How Robo Skyline handles information when you visit roboskyline.ca and how to make a privacy request.
 permalink: /privacy-policy/
-updated: "2026-12-25"
+updated: "2026-12-30"
 summary: You can browse roboskyline.ca without an account. We don’t sell or rent your personal information or track you across websites.
 sections:
   - Visiting the site
@@ -20,9 +20,9 @@ We host our own fonts and images. We don’t use advertising pixels or analytics
 
 ## Service providers
 
-Our service providers are Cloudflare for website hosting and Google for business correspondence. They may process information outside Canada, including in the United States. Courts or government authorities there may have access under local laws.
+Cloudflare hosts our website and routes email. We use Resend for support email and Google for other business correspondence. These providers may process information outside Canada, including in the United States. Courts or government authorities there may have access under local laws.
 
-For details about how each provider handles and retains information, see [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/) and [Google’s privacy policy](https://policies.google.com/privacy).
+For details about how these providers handle and retain information, see the privacy policies of [Cloudflare](https://www.cloudflare.com/privacypolicy/), [Resend](https://resend.com/legal/privacy-policy) and [Google](https://policies.google.com/privacy).
 
 ## Your choices
 

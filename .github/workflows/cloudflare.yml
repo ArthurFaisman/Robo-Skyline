@@ -30,6 +30,13 @@ jobs:
           bundle exec jekyll build --strict_front_matter
           test -s _site/index.html
           test -s _site/privacy-policy/index.html
+          for page in _site/index.html _site/privacy-policy/index.html; do
+            test "$(grep -oF 'href="mailto:support@roboskyline.ca"' "$page" | wc -l)" -eq 2
+            if grep -qiF '@gmail.com' "$page"; then
+              echo "Unexpected personal email address in $page"
+              exit 1
+            fi
+          done
           test -s _site/assets/css/style.css
           test -s _site/assets/images/beacon.svg
           test -s _site/assets/images/skyline.webp
