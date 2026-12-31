@@ -1,23 +1,30 @@
 ---
 layout: default
 title: Independent Canadian software studio
-image: /assets/images/skyline.webp
+image:
+  path: /assets/images/skyline-share.png
+  width: 1200
+  height: 630
+  alt: Robo Skyline — Maple waves from a hill above the city.
 ---
 
-<section class="hero" aria-labelledby="headline">
-  <img class="skyline" src="{{ '/assets/images/skyline.webp' | relative_url }}"
-       alt="" width="1942" height="809" fetchpriority="high">
-  <div class="wrap hero-copy">
-    <h1 id="headline">Software for<br>everyday life<span>.</span></h1>
+<section class="wrap hero" aria-labelledby="headline">
+  <div class="hero-copy">
+    <h1 id="headline">Software for<br><span>everyday life.</span></h1>
     <p>We’re a small Canadian software studio building tools to take the repetition out of daily routines.</p>
     <a class="button" href="mailto:{{ site.email }}">Get in touch {% include arrow.html %}</a>
   </div>
+  <img class="lookout" src="{{ '/assets/images/lookout.svg' | relative_url }}"
+       alt="Maple, a wooden robot with a sprout, waves from a hill overlooking the lake and city skyline."
+       width="600" height="552" fetchpriority="high">
 </section>
 
-<section class="wrap studio" id="studio" aria-labelledby="about">
-  <h2 class="label" id="about">The studio</h2>
-  <div>
-    <p class="lead">Good automation leaves you in control.</p>
+<section class="studio" id="studio" aria-labelledby="about">
+  <div class="wrap studio-inner">
+    <div>
+      <p class="label">The studio</p>
+      <h2 id="about">Good automation leaves you in control.</h2>
+    </div>
     <p>At Robo Skyline, we start with a familiar routine and ask which steps software can handle and which decisions should stay with you. Our first projects are in development.</p>
   </div>
 </section>

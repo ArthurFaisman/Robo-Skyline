@@ -38,12 +38,14 @@ jobs:
             fi
           done
           test -s _site/assets/css/style.css
-          test -s _site/assets/images/beacon.svg
-          test -s _site/assets/images/skyline.webp
-          test -s _site/assets/fonts/dm-sans.woff2
-          test -s _site/assets/fonts/space-grotesk.woff2
-          test -s _site/assets/fonts/dm-sans-LICENSE.txt
-          test -s _site/assets/fonts/space-grotesk-LICENSE.txt
+          for image in lookout.svg skyline-share.png maple-mark.svg maple-micro.svg \
+                       maple-16.png maple-32.png maple-48.png maple-touch.png; do
+            test -s "_site/assets/images/$image"
+          done
+          for font in dm-sans fraunces; do
+            test -s "_site/assets/fonts/$font.woff2"
+            test -s "_site/assets/fonts/$font-LICENSE.txt"
+          done
           test ! -e _site/assets/images/logo.png
           test ! -e _site/_brand
           test ! -e _site/README.md

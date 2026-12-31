@@ -32,8 +32,8 @@ flowchart TD
 | `_layouts/default.html` | Shared document shell, SEO metadata, local font preload, favicon, skip link and main content. |
 | `_includes/` | Shared header, footer and decorative arrow for email links. |
 | `assets/css/style.css` | Typography, colours, focus and motion preferences, page layouts and responsive rules. |
-| `assets/fonts/` | DM Sans and Space Grotesk variable WOFF2 files and SIL licenses. |
-| `assets/images/` | Beacon SVG and skyline WebP. The original logo.png is excluded from the build. |
+| `assets/fonts/` | DM Sans and Fraunces variable WOFF2 files and SIL licenses. |
+| `assets/images/` | Maple marks, browser and touch icons, lookout SVG and sharing card. The original logo.png is excluded from the build. |
 | `_brand/` | Alternative Highrise and Orbit marks, excluded by Jekyll. |
 | `Gemfile`, `Gemfile.lock` | Jekyll and SEO plugin dependencies. |
 | `.github/workflows/cloudflare.yml`, `wrangler.jsonc` | Production build checks and deployment of static assets. |
@@ -57,17 +57,19 @@ flowchart TD
 
 | CSS property | Value or role |
 | --- | --- |
-| `--ink`, `--text` | Navy headings and secondary copy, #112639 and #364959 |
-| `--paper`, `--sky` | Warm paper and sky, #faf8f1 and #bbdbeb |
-| `--signal`, `--rule` | Red accents and translucent navy dividers |
-| `--display` | Space Grotesk for the wordmark and labels. DM Sans is the body and headline face. |
-| `--header`, `--gutter` | Header height and responsive horizontal margins |
+| `--maple-surface`, `--maple-surface-container-low` | Warm paper and the studio band |
+| `--maple-on-surface`, `--maple-on-surface-variant` | Brown headings and secondary text |
+| `--maple-primary`, `--maple-on-primary` | Green links, headline accent and primary button |
+| `--maple-focus` | Keyboard outline |
+| `--maple-display-family`, `--maple-body-family` | Fraunces display type and DM Sans copy |
+| `--maple-button`, `--maple-illustration` | Button and illustration corner radii |
 
-- `.wrap` centres content. On the homepage, `.site-header` overlays the sky.
-  The two links beside `.wordmark` stay visible across breakpoints.
-- `.hero` positions `.skyline` behind the copy. At 850px and below the
-  illustration moves under the copy and the top edge fades into the sky.
-- `.studio` and `.policy-grid` use two columns above 850px. The policy's
-  `.contents` navigation is sticky on wide screens and inline on phones.
-- At 540px and below, the footer and contents list stack vertically. Smooth
-  scrolling and button motion respect the visitor's reduced-motion setting.
+- `.wrap` centres content at a maximum width of 1240px. The wordmark uses
+  the full Maple head. Browser tabs use the simplified miniature.
+- The hero pairs the introduction with `.lookout`, a self-contained SVG
+  of Maple above the water. The sharing card is a separate PNG.
+- The hero, studio and policy use two columns above 800px. On smaller
+  screens the illustration follows the copy and policy links precede
+  the article. Both header links remain visible.
+- Navigation and the email button have a minimum target size of 44px.
+  Scrolling and button transitions respect reduced motion.

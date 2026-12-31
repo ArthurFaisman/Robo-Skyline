@@ -51,12 +51,16 @@ domain and preserves the path and query string. For example,
 | [Policy layout](_layouts/policy.html) | Renders the summary, linked contents and policy inside the default layout. |
 | [Default layout](_layouts/default.html) | Shared page structure, SEO tags, font preload, favicon and skip link. |
 | [Header](_includes/header.html) and [footer](_includes/footer.html) | Wordmark, studio and privacy links, copyright and contact email. |
-| [Stylesheet](assets/css/style.css) and [fonts](assets/fonts/) | Responsive layouts and self-hosted DM Sans and Space Grotesk with their licenses. |
-| [Beacon](assets/images/beacon.svg) and [skyline](assets/images/skyline.webp) | SVG header mark and favicon, plus the homepage illustration and social preview image. |
+| [Stylesheet](assets/css/style.css) and [fonts](assets/fonts/) | Light Maple Grove colours and spacing, self-hosted Fraunces headings and DM Sans text with SIL licenses. |
+| [Maple mark](assets/images/maple-mark.svg) and [miniature](assets/images/maple-micro.svg) | Robot head beside the studio name and simplified browser icon, with PNG fallbacks and a touch icon. |
+| [Lookout](assets/images/lookout.svg) and [sharing card](assets/images/skyline-share.png) | Original lakeside scene featuring the Maple Grove waving character and its 1200 × 630 social preview. |
 
-The homepage places the introduction beside the robot tower on wide screens.
-At 850px and below the illustration sits below the text and the privacy
-contents move above the article. Both navigation links stay visible on phones.
+The homepage places the introduction beside the illustrated skyline on wide
+screens. At 800px and below, the illustration sits below the text and the
+privacy contents move above the article. Both navigation links stay visible
+on phones. When changing the illustration or headline, update the sharing
+card and its alt text in the homepage front matter as well.
+
 The [original artwork](assets/images/logo.png) and [alternate marks](_brand/)
 stay in the repository and are excluded from the public build.
 
@@ -99,7 +103,7 @@ find _site -type f | sort
 npx wrangler@4.176.2 deploy --dry-run
 ```
 
-The build produces two HTML files, one stylesheet, two images, two fonts
+The build produces two HTML files, one stylesheet, eight images, two fonts
 and their two license files. CI checks these files and verifies that the
 source-only artwork, README and Wrangler configuration stay out of the build.
 

@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcf4">
   {% seo %}
-  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/beacon.svg' | relative_url }}">
+  <link rel="icon" sizes="16x16" href="{{ '/assets/images/maple-16.png' | relative_url }}">
+  <link rel="icon" sizes="32x32" href="{{ '/assets/images/maple-32.png' | relative_url }}">
+  <link rel="icon" sizes="48x48" href="{{ '/assets/images/maple-48.png' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ '/assets/images/maple-micro.svg' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/images/maple-touch.png' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/dm-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/fraunces.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
-<body{% if page.url == '/' %} class="home"{% endif %}>
+<body>
   <a class="skip" href="#main">Skip to content</a>
   {% include header.html %}
-  <main id="main">
+  <main id="main" tabindex="-1">
     {{ content }}
   </main>
   {% include footer.html %}
