@@ -60,7 +60,9 @@ screens. The services appear in three columns. At 800px and below, the
 illustration follows the introduction, the services stack and the privacy
 contents move above the article. Both navigation links stay visible
 on phones. When changing the illustration or headline, update the sharing
-card and its alt text in the homepage front matter as well.
+card and its alt text in the homepage front matter as well. Increment the
+`?v=` value on the stylesheet in the default layout or on the sharing card
+in the homepage front matter when changing the corresponding file.
 
 The [original artwork](assets/images/logo.png) and [alternate marks](_brand/)
 stay in the repository and are excluded from the public build.

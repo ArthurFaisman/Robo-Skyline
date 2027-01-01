@@ -43,7 +43,8 @@ flowchart TD
 - Use `relative_url` for site links. The site lives at the domain root with an
   empty `baseurl`. Keep `url` set to `https://roboskyline.ca` for canonical links.
 - Keep a title in each page's front matter. The SEO plugin emits metadata
-  and JSON-LD. The homepage also sets its social image.
+  and JSON-LD. Increment the `?v=` value for the stylesheet in the default
+  layout or the social image in the homepage when that asset changes.
 - The policy layout turns `page.sections` into links with Liquid's `slugify`.
   Match these names to the level-two Markdown headings and test the generated
   Kramdown IDs, especially when changing punctuation. Keep the direct link
