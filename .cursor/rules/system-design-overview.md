@@ -26,8 +26,8 @@ flowchart TD
 | Path | Responsibility |
 | --- | --- |
 | `_config.yml` | Title, description, canonical URL, contact address, plugins, build exclusions and pretty URLs. |
-| `index.html` | Introductory copy, art, email link and studio section. |
-| `privacy-policy.md` | Policy summary, update date, section names and Markdown body. |
+| `index.html` | Introductory copy, art, email link and studio section with a direct link to the preview notice. |
+| `privacy-policy.md` | Studio, support and RoboBuzzer preview privacy information, revision date and section names. |
 | `_layouts/policy.html` | Renders the date, title, summary, table of contents and article. |
 | `_layouts/default.html` | Shared document shell, SEO metadata, local font preload, favicon, skip link and main content. |
 | `_includes/` | Shared header, footer and decorative arrow for email links. |
@@ -46,7 +46,9 @@ flowchart TD
   and JSON-LD. The homepage also sets its social image.
 - The policy layout turns `page.sections` into links with Liquid's `slugify`.
   Match these names to the level-two Markdown headings and test the generated
-  Kramdown IDs, especially when changing punctuation.
+  Kramdown IDs, especially when changing punctuation. The homepage links to
+  `/privacy-policy/#robobuzzer-preview`. Keep that anchor stable and distinguish
+  the preview from the planned service in RoboBuzzer’s separate draft.
 - The shared contact address comes from `site.email`. Review the privacy text
   before adding any third-party resources, data collection or contact forms.
 - Pushes to `main` build with Ruby 3.4, verify the public files and publish

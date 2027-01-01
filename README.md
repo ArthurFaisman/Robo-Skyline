@@ -46,8 +46,8 @@ domain and preserves the path and query string. For example,
 
 | Source | Purpose |
 | --- | --- |
-| [index.html](index.html) | Studio introduction, illustrated skyline, email link and `#studio` section. |
-| [privacy-policy.md](privacy-policy.md) | Summary, revision date, section list and Markdown for `/privacy-policy/`. Keep the list in sync with the headings. |
+| [index.html](index.html) | Studio introduction, illustrated skyline, email link and a link from `#studio` to the RoboBuzzer preview notice. |
+| [privacy-policy.md](privacy-policy.md) | Studio, support and preview privacy disclosures. Keep the revision date current and the section list in sync with the headings. |
 | [Policy layout](_layouts/policy.html) | Renders the summary, linked contents and policy inside the default layout. |
 | [Default layout](_layouts/default.html) | Shared page structure, SEO tags, font preload, favicon and skip link. |
 | [Header](_includes/header.html) and [footer](_includes/footer.html) | Wordmark, studio and privacy links, copyright and contact email. |
@@ -69,9 +69,18 @@ The homepage button, privacy contact and both footers use the single
 `support@roboskyline.ca`. The visitor sends it from their email app.
 The site has no form backend or analytics integration.
 
+The [preview notice](https://roboskyline.ca/privacy-policy/#robobuzzer-preview)
+describes current RoboBuzzer data handling. The product runs separately on
+Firebase. Its [privacy draft](https://robobuzzer.com/privacy) describes the
+planned service. Review both notices against the deployed product whenever
+sign-in, guest access, retention, providers or simulated features change.
+Check the studio link and the [account deletion guide](https://robobuzzer.com/delete-account)
+after updating the policy.
+
 The studio reads and replies in [RoboSkyline Support](https://resend.com/inboxes/support@roboskyline.ca).
 Resend receives mail for `roboskyline.ca` using the domain's MX record
-in Cloudflare DNS. Changing a website link does not change mail delivery.
+in Cloudflare DNS. Cloudflare forwards RoboBuzzer support mail to the same
+inbox. Changing a website link does not change mail delivery.
 Test delivery and a reply before publishing a new address. Review the
 privacy policy when changing providers.
 
