@@ -46,18 +46,19 @@ domain and preserves the path and query string. For example,
 
 | Source | Purpose |
 | --- | --- |
-| [index.html](index.html) | Studio introduction, illustrated skyline, email link and a link from `#studio` to the RoboBuzzer preview notice. |
+| [index.html](index.html) | Illustrated introduction, What We Do (`#studio`) and Get in Touch (`#contact`). |
 | [privacy-policy.md](privacy-policy.md) | Studio, support and preview privacy disclosures. Keep the revision date current and the section list in sync with the headings. |
 | [Policy layout](_layouts/policy.html) | Renders the summary, linked contents and policy inside the default layout. |
 | [Default layout](_layouts/default.html) | Shared page structure, SEO tags, font preload, favicon and skip link. |
-| [Header](_includes/header.html) and [footer](_includes/footer.html) | Wordmark, studio and privacy links, copyright and contact email. |
+| [Header](_includes/header.html) and [footer](_includes/footer.html) | Wordmark, Home and Privacy Policy links, copyright and contact email. |
 | [Stylesheet](assets/css/style.css) and [fonts](assets/fonts/) | Light Maple Grove colours and spacing, self-hosted Fraunces headings and DM Sans text with SIL licenses. |
 | [Maple mark](assets/images/maple-mark.svg) and [miniature](assets/images/maple-micro.svg) | Robot head beside the studio name and simplified browser icon, with PNG fallbacks and a touch icon. |
 | [Lookout](assets/images/lookout.svg) and [sharing card](assets/images/skyline-share.png) | Original lakeside scene featuring the Maple Grove waving character and its 1200 × 630 social preview. |
 
 The homepage places the introduction beside the illustrated skyline on wide
-screens. At 800px and below, the illustration sits below the text and the
-privacy contents move above the article. Both navigation links stay visible
+screens. The services appear in three columns. At 800px and below, the
+illustration follows the introduction, the services stack and the privacy
+contents move above the article. Both navigation links stay visible
 on phones. When changing the illustration or headline, update the sharing
 card and its alt text in the homepage front matter as well.
 
@@ -74,7 +75,7 @@ describes current RoboBuzzer data handling. The product runs separately on
 Firebase. Its [privacy draft](https://robobuzzer.com/privacy) describes the
 planned service. Review both notices against the deployed product whenever
 sign-in, guest access, retention, providers or simulated features change.
-Check the studio link and the [account deletion guide](https://robobuzzer.com/delete-account)
+Check the preview anchor and the [account deletion guide](https://robobuzzer.com/delete-account)
 after updating the policy.
 
 The studio reads and replies in [RoboSkyline Support](https://resend.com/inboxes/support@roboskyline.ca).

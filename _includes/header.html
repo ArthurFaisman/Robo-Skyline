@@ -5,8 +5,8 @@
       {{ site.title }}
     </a>
     <nav aria-label="Main">
-      <a href="{{ '/' | relative_url }}#studio">Studio</a>
-      <a href="{{ '/privacy-policy/' | relative_url }}"{% if page.url == '/privacy-policy/' %} aria-current="page"{% endif %}>Privacy</a>
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/privacy-policy/' | relative_url }}"{% if page.url == '/privacy-policy/' %} aria-current="page"{% endif %}>Privacy Policy</a>
     </nav>
   </div>
 </header>

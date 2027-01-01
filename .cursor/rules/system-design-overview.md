@@ -26,7 +26,7 @@ flowchart TD
 | Path | Responsibility |
 | --- | --- |
 | `_config.yml` | Title, description, canonical URL, contact address, plugins, build exclusions and pretty URLs. |
-| `index.html` | Introductory copy, art, email link and studio section with a direct link to the preview notice. |
+| `index.html` | Illustrated introduction, three services at `#studio` and an email button at `#contact`. |
 | `privacy-policy.md` | Studio, support and RoboBuzzer preview privacy information, revision date and section names. |
 | `_layouts/policy.html` | Renders the date, title, summary, table of contents and article. |
 | `_layouts/default.html` | Shared document shell, SEO metadata, local font preload, favicon, skip link and main content. |
@@ -46,8 +46,8 @@ flowchart TD
   and JSON-LD. The homepage also sets its social image.
 - The policy layout turns `page.sections` into links with Liquid's `slugify`.
   Match these names to the level-two Markdown headings and test the generated
-  Kramdown IDs, especially when changing punctuation. The homepage links to
-  `/privacy-policy/#robobuzzer-preview`. Keep that anchor stable and distinguish
+  Kramdown IDs, especially when changing punctuation. Keep the direct link
+  `/privacy-policy/#robobuzzer-preview` stable and distinguish
   the preview from the planned service in RoboBuzzer’s separate draft.
 - The shared contact address comes from `site.email`. Review the privacy text
   before adding any third-party resources, data collection or contact forms.
@@ -59,7 +59,7 @@ flowchart TD
 
 | CSS property | Value or role |
 | --- | --- |
-| `--maple-surface`, `--maple-surface-container-low` | Warm paper and the studio band |
+| `--maple-surface`, `--maple-surface-container-low` | Warm paper and the services section |
 | `--maple-on-surface`, `--maple-on-surface-variant` | Brown headings and secondary text |
 | `--maple-primary`, `--maple-on-primary` | Green links, headline accent and primary button |
 | `--maple-focus` | Keyboard outline |
@@ -70,8 +70,8 @@ flowchart TD
   the full Maple head. Browser tabs use the simplified miniature.
 - The hero pairs the introduction with `.lookout`, a self-contained SVG
   of Maple above the water. The sharing card is a separate PNG.
-- The hero, studio and policy use two columns above 800px. On smaller
-  screens the illustration follows the copy and policy links precede
-  the article. Both header links remain visible.
+- Above 800px the hero and policy use two columns and the services use
+  three. On smaller screens the illustration follows the copy, services
+  stack and policy links precede the article. Both header links stay visible.
 - Navigation and the email button have a minimum target size of 44px.
   Scrolling and button transitions respect reduced motion.
